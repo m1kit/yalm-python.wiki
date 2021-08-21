@@ -73,12 +73,37 @@ PR: [#28](https://github.com/m1kit/yalm-python/pull/28)
 - [#29](https://github.com/m1kit/yalm-python/pull/29): minor performance improvement
 
 ## Future Work
-### API Documentation
+I was not able to implement all of the proposed features. However, I'd like to continue to develop these after the program.
+
+### API Finalization & Documentation
+The APIs is an important part of the library, and I would like to finalize it after discussion with the community. Also, the APIs should be documented well and published on readthedocs.
+
 ### Accuracy Improvement
+According to the integration tests, some test cases are failing. These are due to multiple factors, and the following causes have been identified (but not fixed yet).
+
+- Too unusual random cases ([#30](https://github.com/m1kit/yalm-python/issues/30))
+- Consider expected duplicates([#31](https://github.com/m1kit/yalm-python/issues/31))
+- Better regex normalization
+  - Consider equivalent words
+  - Better symbol handling
+
+
 ### Differences Extraction
+Currently, when an unexpected mismatch occurs, it is not possible to indicate which part of the document caused the mismatch.
+There are many existing implementations, such as [difflib](https://docs.python.org/3/library/difflib.html), that show the differences between documents. However, in YALM's normalized documents, all newlines are removed, and in many cases the differences are meaningless.
+
+We need de-normalizer, which restores newlines from normalized documents, to make differences clear.
+
 ### Better Testing
+At this time, only the coupling tests for the license classification API have been performed.
+In the future, we need to add some unit tests.
+
 ### Merge into SPDX libraries
+Existing tools in SPDX do not perform regular expression-based license detection like YALM.
+It would be nice to be able to replace the existing tools with YALM in the future.
+
 ### Porting
+The package management system, one of the expected use cases of this library, has been implemented in a number of languages. In the future, I hope to provide SPDX YALM in languages such as Java and Ruby.
 
 ## Acknowledgements
 First of all, I would like to thank @anshuldutt21 san for creating the first code base. The idea of transpiling the templates into regular expressions to follow the guidelines was his, and his implementation was very well thought out. This project won't be like this without his efforts.
