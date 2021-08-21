@@ -13,7 +13,9 @@ I have been working on two major tasks: to improve the existing implementation, 
 I implemented a license detection library, YALM, that follows the [SPDX License Matching Guideline](https://spdx.github.io/spdx-spec/appendix-II-license-matching-guidelines-and-templates/) as much as possible.
 YALM determines the SPDX License Identifier that matches a given license document([example](https://github.com/m1kit/super-fantastic-lib/blob/main/LICENSE)) based on the guideline and SPDX license templates.
 
-To achieve this, YALM first normalizes small shifts in notation in the document. Then, it transpiles the license templates maintained by SPDX into regular expressions and checks if they match the normalized document  by using an existing regular expression engine. Given a document, license detection can be achieved by comparing it with a large number of license templates to see if they match.
+To achieve this, YALM first normalizes small shifts in notation in the document.
+Then, it transpiles the license templates maintained by SPDX into regular expressions and checks if they match the normalized document by using an existing regular expression engine.
+Given a document, license detection can be achieved by comparing it with a large number of license templates to see if they match.
 
 ![two_step_testing](gsoc-final-report/regex-test.png)
 
@@ -31,18 +33,19 @@ with open('path/to/file') as f:
   print(result.template.name)
 ```
 
-(Note that the API above may subject to change.)
+(Note that the API above may be subject to change.)
 
 
 ## Technical Implementation
 ### Terregex
-[terregex](https://github.com/m1kit/terregex) is a library to transform a regex pattern. I developed it because YALM uses a regular expression engine as the backbone of its algorithms, and in some situation we need to convert a pattern according to some rules.
+[terregex](https://github.com/m1kit/terregex) is a library to transform a regex pattern. I developed it because YALM uses a regular expression engine as the backbone of its algorithms, and in some situation, we need to convert a pattern according to some rules.
 
 For example, even if you want to convert all alphabets in a pattern to lowercase, you need to keep classes such as `\W` in uppercase. terregex can take such semantic differences into account.
 
 ### Structured Normalization
-In order to prevent false positives due to small notational shifts, YALM normalizes documents and templates according to specific rules. SPDX license template (like [this](https://github.com/spdx/license-list-data/blob/master/template/MIT.template.txt)) has expressions to show which part of license template is replacable and which part is omitable. 
-In the past, all those expressions were converted to regular expressions and then normalized. However, those expressions should be subjected to a different normalization process.
+In order to prevent false positives due to small notational shifts, YALM normalizes documents and templates according to specific rules. SPDX license template (like [this](https://github.com/spdx/license-list-data/blob/master/template/MIT.template.txt)) has expressions to show which part of the license template is replacable and which part is omitable. 
+In the past, all those expressions were converted to regular expressions and then normalized.
+However, those expressions should be subjected to a different normalization process.
 So YALM normalizes them first and then converts them into regular expressions.
 
 PR: [#18](https://github.com/m1kit/yalm-python/pull/18)
@@ -88,7 +91,7 @@ pip install yalm
 ```
 
 ### Timeout / Multiprocessing
-Due to catastrophic backtracking, sometimes regex engine hungs up. To prevent ReDoS I introduced timeout mechanism.
+Due to catastrophic backtracking, sometimes regex engine hung up. To prevent ReDoS I introduced timeout mechanism.
 Additionally, I added support for multiprocessing.
 
 PR: [#28](https://github.com/m1kit/yalm-python/pull/28)
@@ -102,7 +105,7 @@ PR: [#28](https://github.com/m1kit/yalm-python/pull/28)
 I was not able to implement all of the proposed features. However, I'd like to continue to develop these after the program.
 
 ### API Finalization & Documentation
-The APIs is an important part of the library, and I would like to finalize it after discussion with the community. Also, the APIs should be documented well and published on readthedocs.
+The APIs are an important part of the library, and I would like to finalize it after discussion with the community. Also, the APIs should be documented well and published on readthedocs.
 
 ### Accuracy Improvement
 According to the integration tests, some test cases are failing. These are due to multiple factors, and the following causes have been identified (but not fixed yet).
@@ -136,7 +139,7 @@ First of all, I would like to thank @anshuldutt21 san for creating the first cod
 
 Also, this project would not have been possible without the mentoring of @goneall san. The SPDX community has been working on the problem of license matching for many years, and they have knowledge about issues and solutions that I did not know. They were kind enough to provide me with relevant knowledge as the situation required.
 
-Finally, I would like to thank members of the community for discussing with me and the GSoC staffs for giving me this great opportunity.
+Finally, I would like to thank members of the community for discussing with me and the GSoC for giving me this great opportunity.
 
 ## References
 - [GSoC Official Site](https://summerofcode.withgoogle.com/projects/#5880555033329664)
