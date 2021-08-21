@@ -9,6 +9,32 @@ For this reason, SPDX has provided [the guideline](https://spdx.github.io/spdx-s
 I have been working on two major tasks: to improve the existing implementation, and to release it as a library YALM to the world.
 
 ## Work Product
+### Overview
+I implemented a license detection library, YALM, that follows the [SPDX License Matching Guideline](https://spdx.github.io/spdx-spec/appendix-II-license-matching-guidelines-and-templates/) as much as possible.
+YALM determines the SPDX License Identifier that matches a given license document([example](https://github.com/m1kit/super-fantastic-lib/blob/main/LICENSE)) based on the guideline and SPDX license templates.
+
+To achieve this, YALM first normalizes small shifts in notation in the document. Then, it transpiles the license templates maintained by SPDX into regular expressions and checks if they match the normalized document  by using an existing regular expression engine. Given a document, license detection can be achieved by comparing it with a large number of license templates to see if they match.
+
+![two_step_testing](gsoc-final-report/regex-test.png)
+
+### Usage
+First of all, you need to install YALM.
+```
+pip install yalm
+```
+
+Then, you can detect the license of your file like:
+```python
+import yalm.licenses
+with open('path/to/file') as f:
+  result = yalm.licenses.detect_license(f.read())
+  print(result.template.name)
+```
+
+(Note that the API above may subject to change.)
+
+
+## Technical Implementation
 ### Terregex
 [terregex](https://github.com/m1kit/terregex) is a library to transform a regex pattern. I developed it because YALM uses a regular expression engine as the backbone of its algorithms, and in some situation we need to convert a pattern according to some rules.
 
