@@ -38,9 +38,11 @@ with open('path/to/file') as f:
 
 ## Technical Implementation
 ### Terregex
-[terregex](https://github.com/m1kit/terregex) is a library to transform a regex pattern. I developed it because YALM uses a regular expression engine as the backbone of its algorithms, and in some situation, we need to convert a pattern according to some rules.
+[terregex](https://github.com/m1kit/terregex) is a library I developed to transform a regex pattern. I developed it because YALM uses a regular expression engine as the backbone of its algorithms, and in some situation, we need to convert a pattern according to some rules.
 
 For example, even if you want to convert all alphabets in a pattern to lowercase, you need to keep classes such as `\W` in uppercase. terregex can take such semantic differences into account.
+
+Repo: [m1kit/terregex](https://github.com/m1kit/terregex)
 
 ### Structured Normalization
 In order to prevent false positives due to small notational shifts, YALM normalizes documents and templates according to specific rules. SPDX license template (like [this](https://github.com/spdx/license-list-data/blob/master/template/MIT.template.txt)) has expressions to show which part of the license template is replacable and which part is omitable. 
@@ -113,8 +115,8 @@ According to the integration tests, some test cases are failing. These are due t
 - Too unusual random cases ([#30](https://github.com/m1kit/yalm-python/issues/30))
 - Consider expected duplicates([#31](https://github.com/m1kit/yalm-python/issues/31))
 - Better regex normalization
-  - Consider equivalent words
-  - Better symbol handling
+  - Consider equivalent words([#32](https://github.com/m1kit/yalm-python/issues/32))
+  - Better symbol handling([#33](https://github.com/m1kit/yalm-python/issues/33))
 
 
 ### Differences Extraction
